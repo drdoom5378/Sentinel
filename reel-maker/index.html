@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>codeinreallife Reel Maker</title>
+<style>
+:root{--bg:#05070a;--card:#0b0f17;--line:#1e293b;--cyan:#38bdf8;--txt:#e6edf3;--grey:#94a3b8;--amber:#fbbf24}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:Inter,system-ui,Segoe UI,Roboto,sans-serif}
+header{padding:22px 20px 6px;max-width:1200px;margin:auto}h1{margin:0;font-size:28px}header p{color:var(--grey);margin:6px 0 0}
+main{max-width:1200px;margin:auto;padding:14px 20px 40px;display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+@media(max-width:860px){main{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+label{display:block;font-size:13px;color:var(--grey);margin:10px 0 4px}
+input,select,textarea{width:100%;background:#05070a;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:14px}
+textarea.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.45;min-height:330px;white-space:pre;tab-size:4}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{border:0;border-radius:10px;padding:11px 16px;font-weight:700;font-size:15px;cursor:pointer}
+.primary{background:var(--cyan);color:#04121c}.ghost{background:#1e293b;color:var(--txt)}
+button:disabled{opacity:.5;cursor:default}
+.btns{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+#status{margin-top:12px;color:var(--amber);font-size:14px;min-height:20px;white-space:pre-wrap}
+progress{width:100%;height:10px;margin-top:8px}
+video{width:100%;max-height:720px;background:#000;border-radius:12px}
+.small{font-size:12px;color:var(--grey);margin-top:10px}
+a{color:var(--cyan)}
+</style></head>
+<body>
+<header><h1>&#127916; codeinreallife Reel Maker</h1>
+<p>Turn a Python script into a vertical 1080&times;1920 "Tiny Tools with Dev" Reel: payoff first, the full code scrolling in a big code panel, the real run, and a Comment CODE end card. Sound effects only. Long scripts just scroll longer. Everything renders in your browser.</p></header>
+<main>
+<section class="panel">
+<label>Python script</label>
+<textarea id="code" class="code" spellcheck="false"></textarea>
+<label>Or upload a .py file</label><input type="file" id="file" accept=".py,.txt">
+<div class="row"><div><label>Tool number</label><input id="tool_no" value="15"></div>
+<div><label>Level</label><select id="level"><option>Beginner</option><option>Beginner+</option><option selected>Intermediate</option><option>Advanced</option></select></div></div>
+<label>Hook (top text, emoji ok, max ~28 chars)</label><input id="hook" value="Passwords locked? &#128272;">
+<label>Program output shown on screen (1-5 lines, max 31 chars each)</label>
+<textarea id="output" rows="4">bank
+college
+gmail
+3 entries (passwords hidden)</textarea>
+<div class="row"><div><label>Command shown in terminal</label><input id="cmd" value="$ python vault.py list"></div>
+<div><label>Keyword caption</label><input id="keyword" value="Password vault &middot; Python"></div></div>
+<div class="row"><div><label>Dev's speech bubble</label><input id="bubble" value="Encrypted with AES!"></div>
+<div><label>Next tool (end card)</label><input id="next" value="EMI planner"></div></div>
+<div class="btns"><button class="primary" id="make" disabled>Make Reel</button><button class="ghost" id="sample">Load #15 sample</button></div>
+<progress id="prog" value="0" max="100"></progress>
+<div id="status">Loading the renderer (first load downloads ~30 MB)...</div>
+</section>
+<section class="panel">
+<video id="video" controls playsinline></video>
+<div class="btns"><a id="dl" download="reel.mp4" hidden><button class="primary">Download MP4</button></a><a id="dlc" download="cover.jpg" hidden><button class="ghost">Download cover</button></a></div>
+<img id="cover" style="width:45%;margin-top:12px;border-radius:10px" hidden>
+<p class="small">Tips: keep hooks short; output lines longer than 31 characters are shortened. Scripts up to 400 lines. Nothing is uploaded or posted anywhere.</p>
+</section>
+</main>
+<script type="module" src="./app.js"></script>
+</body></html>
