@@ -125,7 +125,14 @@ def run_checks(project, timeout=120):
     if lint:
         rc, out = run([lint, "check", "--select", "E9,F63,F7,F82", "."])
         results.append(("lint", rc, out))
-    if os.path.isdir(os.path.join(project, "tests")) or any(f.startswith("test_") for f in os.listdir(project)):
+    try:
+        import pytest  # noqa: F401
+        have_pytest = True
+    except ImportError:
+        have_pytest = False
+    if not have_pytest:
+        results.append(("pytest", 1, "pytest is not installed in this environment"))
+    elif os.path.isdir(os.path.join(project, "tests")) or any(f.startswith("test_") for f in os.listdir(project)):
         rc, out = run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider"])
         results.append(("pytest", rc, out))
     else:
